@@ -1,0 +1,32 @@
+# Frontend (Angular)
+work-tracker-frontend/node_modules/
+work-tracker-frontend/dist/
+work-tracker-frontend/.angular/
+work-tracker-frontend/tmp/
+work-tracker-frontend/out-tsc/
+
+# Backend (Maven / Java)
+work-tracker-backend/target/
+work-tracker-backend/.classpath
+work-tracker-backend/.project
+work-tracker-backend/.settings/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-secrets.yml
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-error.log*

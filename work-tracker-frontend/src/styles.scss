@@ -1,0 +1,107 @@
+/**
+ * Design system — CSS variables for Material / non-Tailwind (mirrors Tailwind `ds.*`).
+ */
+:root {
+  --ds-canvas: #f8fafc;
+  --ds-canvas-dark: #0f172a;
+  --ds-surface: #ffffff;
+  --ds-surface-dark: #1e293b;
+  --ds-primary: #4f46e5;
+  --ds-primary-hover: #4338ca;
+  --ds-primary-on-dark: #6366f1;
+  --ds-office: #16a34a;
+  --ds-wfh: #2563eb;
+  --ds-leave: #dc2626;
+  --ds-text: #0f172a;
+  --ds-text-muted: #64748b;
+}
+
+html.dark {
+  --ds-canvas: #0f172a;
+  --ds-surface: #1e293b;
+  --ds-text: #f8fafc;
+  --ds-text-muted: #94a3b8;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* Align Material primary with design system (indigo) */
+:root {
+  --mat-sys-primary: #4f46e5;
+  --mat-sys-on-primary: #ffffff;
+}
+
+html.dark {
+  --mat-sys-primary: #6366f1;
+  --mat-sys-on-primary: #0f172a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    @apply bg-ds-canvas font-sans text-ds-canvas-dark antialiased dark:bg-ds-canvas-dark dark:text-ds-canvas;
+  }
+
+  /* Headings: bold, large hierarchy */
+  h1 {
+    @apply text-2xl font-bold tracking-tight text-ds-canvas-dark dark:text-ds-canvas md:text-3xl;
+  }
+
+  h2 {
+    @apply text-xl font-bold tracking-tight text-ds-canvas-dark dark:text-ds-canvas md:text-2xl;
+  }
+
+  h3 {
+    @apply text-lg font-bold tracking-tight text-ds-canvas-dark dark:text-ds-canvas;
+  }
+}
+
+.mat-mdc-snack-bar-container.snackbar-error {
+  --mdc-snackbar-container-color: #7f1d1d;
+  --mat-snack-bar-button-color: #fecaca;
+}
+
+.mat-mdc-snack-bar-container.snackbar-success {
+  --mdc-snackbar-container-color: #14532d;
+  --mat-snack-bar-button-color: #bbf7d0;
+}
+
+/* Entry modal — roomy panel */
+.entry-dialog-panel .mat-mdc-dialog-container {
+  --mat-dialog-container-shape: 14px;
+  padding: 0;
+  max-width: min(100vw - 24px, 480px);
+}
+
+.entry-dialog-panel .mat-mdc-dialog-surface {
+  overflow: hidden;
+}
+
+/* Holiday list — larger dialog, rounded surface, room for table */
+.holiday-list-dialog-panel .mat-mdc-dialog-container {
+  --mat-dialog-container-shape: 16px;
+  padding: 0;
+  max-width: min(96vw, 1080px) !important;
+}
+
+.holiday-list-dialog-panel .mat-mdc-dialog-surface {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(92vh, 900px);
+  min-height: min(52vh, 480px);
+}
+
+.holiday-list-dialog-panel .mat-mdc-dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+}

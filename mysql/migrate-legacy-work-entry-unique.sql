@@ -1,0 +1,4 @@
+-- Run once on an existing DB that still has the old global unique on work_entry.date.
+-- After Hibernate adds user_id, execute:
+--   USE work_tracker;
+--   ALTER TABLE work_entry DROP INDEX uk_work_entry_date;

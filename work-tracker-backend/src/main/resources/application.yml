@@ -1,0 +1,56 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: JSESSIONID
+        http-only: true
+        same-site: lax
+        secure: false
+
+spring:
+  application:
+    name: work-tracker-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/work_tracker?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  auth:
+    username: Jothilingam
+    # BCrypt for the app password — rotate by generating a new hash; do not commit plaintext passwords.
+    password-hash: '$2a$10$2nbTb883FmBxtgE9SD1rmettwvTa5.YsQicf/i1xNpjdVp9.DU07a'
+  leave:
+    annual-total: 22
+    work-day-hours: 8
+    categories:
+      EL:
+        label: Earned Leave
+        short-label: EL
+        quota: 10
+      ML:
+        label: Management Leave
+        short-label: ML
+        quota: 5
+      SL:
+        label: Sick Leave
+        short-label: SL
+        quota: 5
+      BL:
+        label: Bereavement Leave
+        short-label: BL
+        quota: 2
+      MTL:
+        label: Maternity Leave
+        short-label: MTL
+        quota: 0
